@@ -1,0 +1,35 @@
+# pyproject.toml - Configuração do Ruff (Linter e Formatador Python)
+
+[tool.ruff]
+# Define o tamanho máximo da linha (88 é o padrão oficial do Black/Ruff)
+line-length = 88
+
+# Versão do Python usada no projeto
+target-version = "py312"
+
+# Pastas que o Ruff deve ignorar completamente
+exclude = [
+    ".venv",
+    "venv",
+    "front",
+    "__pycache__",
+    ".git",
+]
+
+[tool.ruff.lint]
+# E / W = Estilo (PEP 8) | F = Erros lógicos | I = Ordenar imports | B = Bugs comuns | UP = Python moderno
+select = ["E", "W", "F", "I", "B", "UP"]
+
+# E501 = linha longa (o formatador cuida)
+# B008 = permite usar Depends() nos parâmetros das rotas do FastAPI
+ignore = ["E501", "B008"]
+
+[tool.ruff.format]
+# Usa aspas duplas (padrão Python)
+quote-style = "double"
+
+# Usa 4 espaços para indentação
+indent-style = "space"
+
+# Mantém a quebra de linha do sistema operacional
+line-ending = "auto"

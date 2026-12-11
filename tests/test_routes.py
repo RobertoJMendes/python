@@ -4,9 +4,10 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
+from database import Base, get_db
+
 # Importa a aplicação, a Base dos modelos e a função get_db original do seu projeto
 from main import app
-from database import Base, get_db
 
 # 1. CONFIGURAÇÃO DO BANCO DE DADOS DE TESTE (SQLite em memória)
 # Usamos StaticPool para manter o mesmo banco em memória ativo durante toda a execução do teste
@@ -53,11 +54,12 @@ CONDUTOR_EXEMPLO = {
     "cpf": "123.456.789-00",
     "cnh": "12345678900",
     "categoria_cnh": "AB",
-    "ativo": True
+    "ativo": True,
 }
 
 
 # --- TESTES DAS ROTAS ---
+
 
 def test_criar_condutor_sucesso():
     # Envia POST para cadastrar um condutor válido

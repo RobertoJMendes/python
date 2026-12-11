@@ -1,17 +1,30 @@
 import os  # Permite acessar variáveis de ambiente do sistema operacional
 import sys  # Permite encerrar a execução do programa de forma limpa em caso de erro
-from urllib.parse import quote_plus  # Codifica caracteres especiais na senha (ex: @, #, !) para não quebrar a URL
+from urllib.parse import (
+    quote_plus,  # Codifica caracteres especiais na senha (ex: @, #, !) para não quebrar a URL
+)
+
 from dotenv import load_dotenv  # Importa a função que lê o arquivo .env
-from sqlalchemy import create_engine, text  # Importa o criador de conexão e o interpretador de SQL puro
-from sqlalchemy.exc import OperationalError  # Importa a exceção específica para falhas de conexão com o banco
-from sqlalchemy.orm import declarative_base, sessionmaker  # Importa a base dos modelos (tabelas) e o criador de sessões
+from sqlalchemy import (  # Importa o criador de conexão e o interpretador de SQL puro
+    create_engine,
+    text,
+)
+from sqlalchemy.exc import (
+    OperationalError,  # Importa a exceção específica para falhas de conexão com o banco
+)
+from sqlalchemy.orm import (  # Importa a base dos modelos (tabelas) e o criador de sessões
+    declarative_base,
+    sessionmaker,
+)
 
 # Carrega as variáveis definidas no arquivo .env para a memória do sistema
 load_dotenv()
 
 # Busca as credenciais no .env; se não encontrar, usa os valores padrão à direita
 DB_USER = os.getenv("DB_USER", "root")  # Usuário do banco de dados
-DB_PASS = quote_plus(os.getenv("DB_PASS", ""))  # Senha do banco (já codificada para formato de URL)
+DB_PASS = quote_plus(
+    os.getenv("DB_PASS", "")
+)  # Senha do banco (já codificada para formato de URL)
 DB_HOST = os.getenv("DB_HOST", "localhost")  # Endereço do servidor MySQL
 DB_BASE = os.getenv("DB_BASE", "clkpy")  # Nome do banco de dados que será utilizado
 
@@ -20,10 +33,10 @@ def init_database():
     """Garante que o banco de dados exista antes de iniciar a aplicação."""
     # Monta a string de conexão apenas com o servidor, sem apontar para nenhum banco específico
     server_url = f"mysql+pymysql://{DB_USER}:{DB_PASS}@{DB_HOST}"
-    
+
     # Cria um motor (engine) temporário para gerenciar essa conexão inicial
     temp_engine = create_engine(server_url)
-    
+
     try:
         # Abre uma conexão ativa com o servidor MySQL usando gerenciamento de contexto (with)
         with temp_engine.connect() as conn:
@@ -36,8 +49,12 @@ def init_database():
             )
     except OperationalError as e:
         # Captura falhas de conexão (ex: servidor MySQL desligado ou senha incorreta) sem exibir o traceback gigante
-        print(f"\n[ERRO DE BANCO DE DADOS] Não foi possível conectar ao MySQL em '{DB_HOST}'.")
-        print(f"Detalhe: {e.orig}\n")  # Exibe apenas a mensagem original e direta retornada pelo driver pymysql
+        print(
+            f"\n[ERRO DE BANCO DE DADOS] Não foi possível conectar ao MySQL em '{DB_HOST}'."
+        )
+        print(
+            f"Detalhe: {e.orig}\n"
+        )  # Exibe apenas a mensagem original e direta retornada pelo driver pymysql
         sys.exit(1)  # Encerra o programa imediatamente com código de erro (1)
     finally:
         # Garante que o motor temporário e suas conexões sejam destruídos da memória, ocorrendo erro ou não
