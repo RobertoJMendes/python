@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
 
 # Schema usado para validar os dados enviados pelo cliente ao CADASTRAR (POST) um condutor
 class CondutorCreate(BaseModel):
@@ -18,6 +18,5 @@ class CondutorUpdate(BaseModel):
 class CondutorResponse(CondutorCreate):
     id: int
 
-    class Config:
-        # Permite que o Pydantic leia os dados diretamente de um objeto/modelo do SQLAlchemy
-        from_attributes = True
+    # Substitui a antiga 'class Config: from_attributes = True'
+    model_config = ConfigDict(from_attributes=True)
