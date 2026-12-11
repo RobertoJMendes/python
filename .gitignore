@@ -1,0 +1,33 @@
+# Ambientes virtuais
+venv/
+.venv/
+env/
+ENV/
+
+# Arquivos compilados e cache do Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Caches de ferramentas de teste e qualidade (Pytest, Coverage, Mypy)
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Variáveis de ambiente e segredos (NUNCA suba isso)
+.env
+.env.*
+!.env.example
+
+# Empacotamento e distribuição
+build/
+dist/
+*.egg-info/
+
+# Configurações de IDEs e Sistema Operacional
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
