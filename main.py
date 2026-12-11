@@ -5,6 +5,16 @@ from fastapi import FastAPI
 from dotenv import load_dotenv
 from database import engine, Base
 from routes import router as condutores_router
+from fastapi.middleware.cors import CORSMiddleware
+
+# Adicione logo após criar o 'app = FastAPI(...)'
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Em produção, troque "*" pelo domínio real do front
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # Carrega as variáveis do arquivo .env
 load_dotenv()
