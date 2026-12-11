@@ -7,14 +7,6 @@ from database import engine, Base
 from routes import router as condutores_router
 from fastapi.middleware.cors import CORSMiddleware
 
-# Adicione logo após criar o 'app = FastAPI(...)'
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],  # Em produção, troque "*" pelo domínio real do front
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
 
 # Carrega as variáveis do arquivo .env
 load_dotenv()
@@ -27,6 +19,15 @@ Base.metadata.create_all(bind=engine)
 
 # Inicializa a aplicação FastAPI com título personalizado para o Swagger (/docs)
 app = FastAPI(title="CRUD de Condutores - MySQL")
+
+# Adicione logo após criar o 'app = FastAPI(...)'
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Em produção, troque "*" pelo domínio real do front
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # Conecta o grupo de rotas de condutores à aplicação principal
 app.include_router(condutores_router)
