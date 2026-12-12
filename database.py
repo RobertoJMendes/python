@@ -61,13 +61,11 @@ def init_database():
         temp_engine.dispose()
 
 
-# 1. Executa a função para verificar/criar o banco de dados antes de prosseguir
-init_database()
-
-# 2. Monta a URL definitiva apontando diretamente para o banco de dados criado/existente
+# Monta a URL definitiva apontando diretamente para o banco de dados
 DATABASE_URL = f"mysql+pymysql://{DB_USER}:{DB_PASS}@{DB_HOST}/{DB_BASE}"
 
 # Cria o motor principal da aplicação; pool_pre_ping testa se a conexão está viva antes de usá-la
+# Observação: create_engine não abre conexão imediata, apenas prepara o pool
 engine = create_engine(DATABASE_URL, pool_pre_ping=True)
 
 # Cria a fábrica de sessões para realizar consultas (SELECT, INSERT, UPDATE, DELETE) no banco

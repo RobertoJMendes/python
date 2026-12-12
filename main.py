@@ -1,12 +1,13 @@
 # main.py
 import os
+from contextlib import asynccontextmanager
 
 import uvicorn
 from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from database import Base, engine
+from database import Base, engine, init_database
 from routes import router as condutores_router
 
 # Carrega as variáveis do arquivo .env antes de iniciar o banco e ler configurações
@@ -15,11 +16,21 @@ load_dotenv()
 # Lê a porta configurada no .env (usa "8080" como padrão em formato string)
 PORT = int(os.getenv("PORT", "8080"))
 
-# Cria automaticamente no MySQL todas as tabelas herdadas de 'Base' caso ainda não existam
-Base.metadata.create_all(bind=engine)
 
-# Inicializa a aplicação FastAPI com título personalizado para o Swagger (/docs)
-app = FastAPI(title="CRUD de Condutores - MySQL")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Código executado APENAS quando o servidor inicia de verdade (uvicorn)
+    init_database()  # 1. Garante que o banco de dados exista no MySQL
+    Base.metadata.create_all(bind=engine)  # 2. Cria as tabelas caso ainda não existam
+    yield
+    # Aqui você pode colocar código de limpeza ao desligar o servidor, se precisar
+
+
+# Inicializa a aplicação FastAPI conectada ao ciclo de vida (lifespan)
+app = FastAPI(
+    title="CRUD de Condutores - MySQL",
+    lifespan=lifespan,
+)
 
 # Configura o CORS logo após criar o 'app' para liberar o acesso do frontend React
 app.add_middleware(
